@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>Asistencia Profesional iPhone</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    :root {
+      --card: rgba(255,255,255,0.08);
+      --text: #ffffff;
+      --muted: #bdbdbd;
+      --accent: #3b82f6;
+      --success: #22c55e;
+      --danger: #ef4444;
+    }
+
+    * {
+      box-sizing: border-box;
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", sans-serif;
+    }
+
+    body {
+      margin: 0;
+      background: radial-gradient(circle at top, #111827, #000);
+      color: var(--text);
+      min-height: 100vh;
+    }
+
+    header {
+      padding: 80px 20px 40px;
+      text-align: center;
+    }
+
+    header h1 {
+      font-size: clamp(2rem, 4vw, 3rem);
+      margin-bottom: 10px;
+    }
+
+    header p {
+      color: var(--muted);
+      max-width: 700px;
+      margin: auto;
+      font-size: 1.1rem;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: auto;
+      padding: 20px;
+    }
+
+    .card {
+      background: var(--card);
+      backdrop-filter: blur(14px);
+      border-radius: 20px;
+      padding: 30px;
+      box-shadow: 0 20px 40px rgba(0,0,0,.5);
+    }
+
+    label {
+      display: block;
+      margin-top: 20px;
+      margin-bottom: 6px;
+      color: var(--muted);
+    }
+
+    select, input {
+      width: 100%;
+      padding: 14px;
+      border-radius: 12px;
+      border: none;
+      outline: none;
+      background: rgba(255,255,255,0.12);
+      color: var(--text);
+      font-size: 1rem;
+    }
+
+    select option { color: #000; }
+
+    .row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+
+    .coupon-row {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 10px;
+      align-items: end;
+    }
+
+    .btn-coupon {
+      padding: 14px 18px;
+      border-radius: 12px;
+      border: none;
+      cursor: pointer;
+      font-weight: 600;
+      background: #334155;
+      color: white;
+    }
+
+    .msg {
+      margin-top: 10px;
+      font-size: .9rem;
+    }
+
+    .msg.ok { color: var(--success); }
+    .msg.err { color: var(--danger); }
+
+    .price-box {
+      margin-top: 30px;
+      padding: 20px;
+      border-radius: 16px;
+      background: rgba(0,0,0,0.4);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .price {
+      font-size: 1.8rem;
+      font-weight: bold;
+      color: var(--success);
+    }
+
+    .cta {
+      margin-top: 30px;
+      width: 100%;
+      padding: 16px;
+      font-size: 1.1rem;
+      font-weight: 600;
+      border-radius: 14px;
+      border: none;
+      cursor: pointer;
+      background: linear-gradient(135deg, var(--accent), #2563eb);
+      color: white;
+    }
+
+    .legal {
+      margin-top: 30px;
+      font-size: .9rem;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    footer {
+      text-align: center;
+      padding: 40px 20px;
+      color: var(--muted);
+      font-size: .85rem;
+    }
+
+    @media (max-width: 700px) {
+      .row, .coupon-row { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>Asistencia Profesional para iPhone</h1>
+  <p>M4 Shop.</p>
+</header>
+
+<div class="container">
+  <div class="card">
+    <div class="row">
+      <div>
+        <label>Modelo de iPhone</label>
+        <select id="modelo">
+          <option>iPhone 5s</option>
+          <option>iPhone 6 / 6s</option>
+          <option>iPhone 7</option>
+          <option>iPhone 8</option>
+          <option>iPhone X</option>
+          <option>iPhone XS / XR</option>
+          <option>iPhone 11</option>
+          <option>iPhone 12</option>
+          <option>iPhone 13</option>
+          <option>iPhone 14</option>
+          <option>iPhone 15</option>
+          <option>iPhone 16</option>
+          <option>iPhone 17 Pro Max</option>
+        </select>
+      </div>
+
+      <div>
+        <label>Tipo de bloqueo</label>
+        <select id="tipo">
+          <option value="pin">Código de acceso (PIN)</option>
+          <option value="icloud">Cuenta iCloud</option>
+        </select>
+      </div>
+    </div>
+
+    <label>Cupón</label>
+    <div class="coupon-row">
+      <input id="cupon" placeholder="Ingresar cupón" />
+      <button class="btn-coupon" onclick="confirmarCupon()">Confirmar</button>
+    </div>
+    <div id="msgCupon" class="msg"></div>
+
+    <div class="price-box">
+      <span>Total</span>
+      <div class="price" id="precio">$0 UYU</div>
+    </div>
+
+    <button class="cta" onclick="enviarWhatsApp()">Continuar por WhatsApp</button>
+
+    <div class="legal">
+      instagram Maicolbochu
+    </div>
+  </div>
+</div>
+
+<footer>
+  © 2025 Servicio Técnico Independiente
+</footer>
+
+<script>
+  const tipo = document.getElementById("tipo");
+  const cuponInput = document.getElementById("cupon");
+  const precio = document.getElementById("precio");
+  const msgCupon = document.getElementById("msgCupon");
+
+  let descuentoActivo = false;
+
+  function calcular() {
+    let total = tipo.value === "pin" ? 2500 : 2000;
+    if (descuentoActivo) total -= 500;
+    precio.textContent = `$${total.toLocaleString("es-UY")} UYU`;
+    return total;
+  }
+
+  function confirmarCupon() {
+    if (cuponInput.value.trim().toUpperCase() === "FELIZNAVIDAD") {
+      descuentoActivo = true;
+      msgCupon.textContent = "Cupón aplicado correctamente.";
+      msgCupon.className = "msg ok";
+    } else {
+      descuentoActivo = false;
+      msgCupon.textContent = "Cupón inválido.";
+      msgCupon.className = "msg err";
+    }
+    calcular();
+  }
+
+  function enviarWhatsApp() {
+    const modelo = document.getElementById("modelo").value;
+    const tipoTexto = tipo.value === "pin" ? "PIN" : "Cuenta iCloud";
+    const total = calcular();
+
+    const mensaje =
+`Hola, quiero solicitar asistencia para mi iPhone.
+
+📱 Modelo: ${modelo}
+🔒 Bloqueo: ${tipoTexto}
+💰 Total: $${total} UYU
+
+Quedo atento/a.`;
+
+    const url = `https://wa.me/59894599482?text=${encodeURIComponent(mensaje)}`;
+    window.open(url, "_blank");
+  }
+
+  tipo.addEventListener("change", calcular);
+  calcular();
+</script>
+
+</body>
+</html>
